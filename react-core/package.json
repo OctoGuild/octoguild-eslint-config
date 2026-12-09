@@ -1,6 +1,6 @@
 {
   "name": "@octoguild/eslint-config-react-core",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "",
   "type": "module",
   "main": "./index.js",
@@ -15,7 +15,7 @@
   "license": "ISC",
   "dependencies": {
     "@eslint/compat": "^2.1.1",
-    "@octoguild/eslint-config-core": "^3.0.0",
+    "@octoguild/eslint-config-core": "^4.0.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.5.7",
