@@ -65,7 +65,7 @@ export default fixupConfigRules([
       },
     },
     settings: {
-      'import/resolver': {
+      'import-x/resolver': {
         node: {
           extensions: ['.js', '.json', '.ts', '.d.ts', '.html'],
         },

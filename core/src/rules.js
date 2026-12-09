@@ -1,52 +1,50 @@
 export default {
-  indent: [2, 2, { SwitchCase: 1 }],
-
   // camelCase doesn't make sense when server send data in different formats.
   camelcase: 'off',
-  'max-len': [2, 150],
   'no-use-before-define': 'off',
   'dot-notation': 'off',
 
   // Buggy. conflicts with arrow-only rule. Some functions don't have to return value. forEach function as an example
   'consistent-return': 'off',
   'no-alert': 'off',
-  'key-spacing': [2, { mode: 'minimum' }],
   'new-cap': 'off',
-  semi: ['error', 'never', { beforeStatementContinuationChars: 'always' }],
-  'linebreak-style': 'off',
-  'jsx-no-bind': 'off',
   'class-methods-use-this': 'off',
-  eqeqeq: 'off',
-  'comma-dangle': ['error', 'always-multiline'],
+  // `== null` / `!= null` stay allowed
+  eqeqeq: ['warn', 'smart'],
   'import/default': 'off',
   'no-invalid-this': 'off',
-  'object-curly-spacing': ['error', 'always'],
-  'array-bracket-spacing': ['error', 'never'],
   'prefer-const': 'off',
   'no-empty': ['error', { allowEmptyCatch: true }],
-  'space-before-blocks': 'error',
-  'brace-style': 'error',
-  'arrow-spacing': 'error',
-  'keyword-spacing': 'error',
-  'space-infix-ops': ['error', { int32Hint: true }],
-  'rest-spread-spacing': 'error',
-  'no-multi-spaces': 'error',
-  'computed-property-spacing': 'error',
   'import/no-unresolved': 'off', // use ts version rule
   'import/extensions': 'off',
   'no-param-reassign': 'off',
 
-  '@typescript-eslint/indent': 'off',
-  '@typescript-eslint/camelcase': 'off',
-  '@typescript-eslint/no-empty-interface': 'off',
+  // formatting: core eslint formatting rules are deprecated, @stylistic replaces them.
+  // react-core turns these off again through eslint-config-prettier.
+  '@stylistic/indent': [2, 2, { SwitchCase: 1 }],
+  '@stylistic/max-len': [2, 150],
+  '@stylistic/key-spacing': [2, { mode: 'minimum' }],
+  '@stylistic/semi': ['error', 'never', { beforeStatementContinuationChars: 'always' }],
+  '@stylistic/comma-dangle': ['error', 'always-multiline'],
+  // deprecated in @stylistic 6 for `list-style`, which also enforces line breaks inside brackets. kept until we want that
+  '@stylistic/object-curly-spacing': ['error', 'always'],
+  '@stylistic/array-bracket-spacing': ['error', 'never'],
+  '@stylistic/space-before-blocks': 'error',
+  '@stylistic/brace-style': 'error',
+  '@stylistic/arrow-spacing': 'error',
+  '@stylistic/keyword-spacing': 'error',
+  '@stylistic/space-infix-ops': ['error', { int32Hint: true }],
+  '@stylistic/rest-spread-spacing': 'error',
+  '@stylistic/no-multi-spaces': 'error',
+  '@stylistic/computed-property-spacing': 'error',
+  '@stylistic/arrow-parens': ['error', 'as-needed'],
+  '@stylistic/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
+
   '@typescript-eslint/explicit-function-return-type': 'off',
   '@typescript-eslint/no-use-before-define': 'off',
   '@typescript-eslint/no-explicit-any': 'off',
   '@typescript-eslint/explicit-member-accessibility': 'off',
   '@typescript-eslint/no-unused-vars': 'warn',
-  '@typescript-eslint/no-object-literal-type-assertion': 'off',
-
-  '@stylistic/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
 
   // decrease level
   '@typescript-eslint/no-unsafe-argument': 'warn',
@@ -58,6 +56,14 @@ export default {
   '@typescript-eslint/no-unsafe-return': 'warn',
   '@typescript-eslint/unbound-method': 'warn',
   '@typescript-eslint/no-floating-promises': 'warn',
+  // was off as buggy: false positives on loosely typed thunks/dispatch, so warn only
+  '@typescript-eslint/await-thenable': 'warn',
+
+  // extra type-aware checks
+  '@typescript-eslint/no-deprecated': 'warn',
+  '@typescript-eslint/switch-exhaustiveness-check': ['warn', { considerDefaultExhaustiveForUnions: true }],
+  '@typescript-eslint/prefer-optional-chain': 'warn',
+  '@typescript-eslint/consistent-type-imports': 'warn',
 
   'import/order': [
     'error',
@@ -83,11 +89,7 @@ export default {
   'no-await-in-loop': 'off',
   radix: 'off',
   'no-continue': 'off',
-  'arrow-parens': ['error', 'as-needed'],
 
   // ts conflict rules
   'max-classes-per-file': 'off',
-
-  // buggy rules (or not working)
-  '@typescript-eslint/await-thenable': 'off',
 }

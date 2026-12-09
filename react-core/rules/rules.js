@@ -51,8 +51,8 @@ const rules = {
   'react/static-property-placement': 'off',
   'react/state-in-constructor': 'off',
 
-  /** @see https://eslint.org/docs/latest/rules/arrow-parens */
-  'arrow-parens': 'off',
+  /** @see https://eslint.style/rules/arrow-parens */
+  '@stylistic/arrow-parens': 'off',
 
   'react/jsx-props-no-spreading': 'off',
   'react/prop-types': 'off',

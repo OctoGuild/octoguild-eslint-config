@@ -27,7 +27,7 @@ export default fixupConfigRules([
       globals: globals.jest,
     },
     settings: {
-      'import/resolver': {
+      'import-x/resolver': {
         node: {
           extensions: ['.js', '.json', '.ts', '.tsx', '.d.ts'],
         },

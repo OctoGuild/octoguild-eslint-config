@@ -18,8 +18,8 @@
   "dependencies": {
     "@emotion/eslint-plugin": "^11.12.0",
     "@octoguild/eslint-config-react-core": "^3.0.0",
-    "eslint-plugin-jest": "^29.15.2",
-    "globals": "^17.7.0"
+    "eslint-plugin-jest": "^29.17.4",
+    "globals": "^17.15.0"
   },
   "peerDependencies": {
     "eslint": "^10.0.0",

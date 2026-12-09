@@ -34,6 +34,14 @@ export default [
 ]
 ```
 
+Import rules come from `eslint-plugin-import-x`, registered under the `import` key, so override them as `import/*`. Resolver settings must use the `import-x/resolver` key (`import/resolver` is ignored):
+
+```js
+settings: {
+  'import-x/resolver': { node: { extensions: ['.js', '.ts', '.tsx'] } },
+},
+```
+
 If tooling returns an interop wrapper, use `...(core.default ?? core)`.
 
 Legacy `.eslintrc` + `extends: ["@octoguild/core"]` is not supported by this flat export—migrate the consuming app to flat config.

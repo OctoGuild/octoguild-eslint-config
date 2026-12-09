@@ -6,13 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `@octoguild/eslint-config` — a Lerna/npm-workspaces monorepo publishing five shared ESLint **flat configs** to npm. There is no application code, no build step, and no test suite; every package is plain ESM JavaScript published as-is.
 
-Note: this directory sits inside a `tasker-server` checkout but is its **own git repo**, unrelated to the surrounding Express/Kafka project. The parent `tasker-server/CLAUDE.md` does not apply here.
-
 ## Package graph
 
 ```
-core          →  base TS/JS rules (eslint recommended, typescript-eslint incl. type-checked,
-                 sonarjs, import, @stylistic, eslint-comments)
+core          →  base TS/JS rules (eslint recommended, typescript-eslint type-checked,
+                 import-x, @stylistic, @eslint-community/eslint-comments)
  ├─ react-core →  core + prettier + react + react-hooks + jsx-a11y
  │   ├─ react       →  react-core + @emotion + jest (jest rules scoped to *.test/*.spec files)
  │   └─ react-native →  react-core + react-native/all (via FlatCompat) + detox globals for *.spec.*
@@ -33,6 +31,8 @@ Plugins are inconsistent about CJS/ESM and flat-config shape, so the configs def
 
 - `x.configs.foo.default ?? x.configs.foo` for dual-export presets.
 - `asConfigArray()` in `core/index.js` — a preset may be one object or an array.
+- `eslint-plugin-import-x` and `@eslint-community/eslint-plugin-eslint-comments` are registered under the legacy plugin keys `import` and `eslint-comments`, so rule names (`import/order`, `eslint-comments/*`) stay stable for consumers. Resolver settings must use the `import-x/resolver` key: import-x ignores `import/resolver`.
+- Formatting rules use `@stylistic/*` (core ESLint formatting rules are deprecated). `eslint-config-prettier` in `react-core` turns them off again.
 - `fixupConfigRules([...])` wraps the exported array in every package that pulls in eslintrc-era plugins.
 - `FlatCompat` (`react-native/index.js`) is the only way `plugin:react-native/all` is consumed; it needs `recommendedConfig`/`allConfig` passed explicitly.
 - `core` sets `parserOptions.project: './tsconfig.json'` with `tsconfigRootDir: process.cwd()`. Every README tells consumers to re-specify `project`/`tsconfigRootDir` from their own `eslint.config.js` — keep that guidance in sync when touching parser options.

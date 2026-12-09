@@ -1,9 +1,8 @@
+import eslintCommentsConfigs from '@eslint-community/eslint-plugin-eslint-comments/configs'
 import { fixupConfigRules } from '@eslint/compat'
 import eslint from '@eslint/js'
 import stylisticPlugin from '@stylistic/eslint-plugin'
-import eslintCommentsPluginImport from 'eslint-plugin-eslint-comments'
-import importPlugin from 'eslint-plugin-import'
-import sonarjs from 'eslint-plugin-sonarjs'
+import importPlugin from 'eslint-plugin-import-x'
 import typescriptEslint from 'typescript-eslint'
 import rules from './src/rules.js'
 
@@ -15,19 +14,29 @@ function asConfigArray(config) {
 
 const tsEslint = typescriptEslint.default ?? typescriptEslint
 
-const eslintCommentsRecommended = eslintCommentsPluginImport.configs.recommended.default
-  ?? eslintCommentsPluginImport.configs.recommended
+const eslintCommentsRecommended = (eslintCommentsConfigs.default ?? eslintCommentsConfigs).recommended
+
+/*
+ * eslint-plugin-import-x and @eslint-community/eslint-plugin-eslint-comments are registered under the
+ * legacy keys (`import/*`, `eslint-comments/*`), so rule names used by consumers keep working.
+ */
+const eslintCommentsPlugin = eslintCommentsRecommended.plugins['@eslint-community/eslint-comments']
+const eslintCommentsRules = Object.fromEntries(
+  Object.entries(eslintCommentsRecommended.rules).map(([name, value]) => [
+    name.replace('@eslint-community/eslint-comments/', 'eslint-comments/'),
+    value,
+  ]),
+)
 
 export default fixupConfigRules([
   eslint.configs.recommended,
   {
-    plugins: { 'eslint-comments': eslintCommentsPluginImport },
-    rules: eslintCommentsRecommended.rules,
+    plugins: { 'eslint-comments': eslintCommentsPlugin },
+    rules: eslintCommentsRules,
   },
+  // recommendedTypeChecked already contains every rule from `recommended`
   ...asConfigArray(tsEslint.configs.eslintRecommended),
-  ...asConfigArray(tsEslint.configs.recommended),
   ...asConfigArray(tsEslint.configs.recommendedTypeChecked),
-  sonarjs.configs.recommended,
   {
     languageOptions: {
       parser: tsEslint.parser,
